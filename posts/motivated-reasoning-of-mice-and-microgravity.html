@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Justin Donaldson">
+<meta name="dcterms.date" content="2026-12-17">
+<meta name="description" content="NASA has put $380,000 behind a challenge to find something in three decades of open spaceflight data. I went looking for an entry, found a striking result, and killed it before dinner. Then I was wrong about being wrong, three more times.">
+
+<title>Motivated Reasoning: Of Mice and Microgravity – Justin Donaldson, Ph.D.</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../images/nav-logo.jpeg" rel="icon" type="image/jpeg">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-6703cc634c3fad2dcbf32914043d3ccc.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-f6cffb695cf1ebb7f1f5564e60f87b84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-6703cc634c3fad2dcbf32914043d3ccc.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d96be9b257dd94d6995ee445d4c493c2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a997d7562f1f9055b3ce2e1d79a6c4d8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d96be9b257dd94d6995ee445d4c493c2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-J1DD0F3VY9"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-J1DD0F3VY9', { 'anonymize_ip': true});
+</script>
+
+
+<link rel="stylesheet" href="../style.css">
+<meta property="og:title" content="Motivated Reasoning: Of Mice and Microgravity – Justin Donaldson, Ph.D.">
+<meta property="og:description" content="NASA has put $380,000 behind a challenge to find something in three decades of open spaceflight data. I went looking for an entry, found a striking result, and killed it before dinner. Then I was wrong about being wrong, three more times.">
+<meta property="og:image" content="https://www.jjd.io/posts/images/motivated-reasoning_og_wide.jpg">
+<meta property="og:site_name" content="Justin Donaldson, Ph.D.">
+<meta property="og:image:height" content="628">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Motivated Reasoning: Of Mice and Microgravity – Justin Donaldson, Ph.D.">
+<meta name="twitter:description" content="NASA has put $380,000 behind a challenge to find something in three decades of open spaceflight data. I went looking for an entry, found a striking result, and killed it before dinner. Then I was wrong about being wrong, three more times.">
+<meta name="twitter:image" content="https://www.jjd.io/posts/images/motivated-reasoning_og_wide.jpg">
+<meta name="twitter:site" content="@omgjjd">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="floating nav-fixed slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../images/nav-logo.png" alt="" class="navbar-logo light-content">
+    <img src="../images/nav-logo.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Justin Donaldson, Ph.D.</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">blog</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../viz/index.html"> 
+<span class="menu-text">viz</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">about</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../cv.html"> 
+<span class="menu-text">cv</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/jdonaldson"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/jjustindonaldson/"> <i class="bi bi-linkedin" role="img" aria-label="Linkedin">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.discogs.com/user/omgjjd"> <i class="bi bi-vinyl-fill" role="img" aria-label="Discogs">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#nobody-randomized-which-gene-was-which" id="toc-nobody-randomized-which-gene-was-which" class="nav-link active" data-scroll-target="#nobody-randomized-which-gene-was-which">Nobody randomized which gene was which</a></li>
+  <li><a href="#the-reference-was-never-zero" id="toc-the-reference-was-never-zero" class="nav-link" data-scroll-target="#the-reference-was-never-zero">The reference was never zero</a></li>
+  <li><a href="#what-was-left-standing" id="toc-what-was-left-standing" class="nav-link" data-scroll-target="#what-was-left-standing">What was left standing</a></li>
+  <li><a href="#the-holdout-said-no-except-where-it-said-yes" id="toc-the-holdout-said-no-except-where-it-said-yes" class="nav-link" data-scroll-target="#the-holdout-said-no-except-where-it-said-yes">The holdout said no, except where it said yes</a></li>
+  <li><a href="#a-dataset-that-agreed-with-me" id="toc-a-dataset-that-agreed-with-me" class="nav-link" data-scroll-target="#a-dataset-that-agreed-with-me">A dataset that agreed with me</a></li>
+  <li><a href="#the-part-where-i-was-wrong-about-being-wrong" id="toc-the-part-where-i-was-wrong-about-being-wrong" class="nav-link" data-scroll-target="#the-part-where-i-was-wrong-about-being-wrong">The part where I was wrong about being wrong</a></li>
+  <li><a href="#then-i-read-the-husbandry-protocol" id="toc-then-i-read-the-husbandry-protocol" class="nav-link" data-scroll-target="#then-i-read-the-husbandry-protocol">Then I read the husbandry protocol</a></li>
+  <li><a href="#the-last-artifact-was-in-the-instrument" id="toc-the-last-artifact-was-in-the-instrument" class="nav-link" data-scroll-target="#the-last-artifact-was-in-the-instrument">The last artifact was in the instrument</a></li>
+  <li><a href="#what-is-actually-left" id="toc-what-is-actually-left" class="nav-link" data-scroll-target="#what-is-actually-left">What is actually left</a></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Motivated Reasoning: Of Mice and Microgravity</h1>
+<p class="subtitle lead">In about twenty-two hours I found five results in NASA’s spaceflight data. The last artifact was in my own instrument.</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">statistics</div>
+    <div class="quarto-category">reproducibility</div>
+    <div class="quarto-category">genomics</div>
+    <div class="quarto-category">space biology</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    NASA has put $380,000 behind a challenge to find something in three decades of open spaceflight data. I went looking for an entry, found a striking result, and killed it before dinner. Then I was wrong about being wrong, three more times.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Justin Donaldson </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 17, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/motivated-reasoning_og_wide.jpg" class="img-fluid figure-img"></p>
+<figcaption>With apologies to Steinbeck, Covici·Friede, and the mice. No such novel exists; the jacket is a fabrication, generated for this post.</figcaption>
+</figure>
+</div>
+<p>On 10 December, NASA opened a challenge with $380,000 behind it. The agency has been flying animals to orbit for three decades and giving the results away, much of it never reanalyzed. Go find something in it.</p>
+<p>That is a good offer, and I went looking for an entry.</p>
+<p>For about six hours, I thought I had one. When you fly a mouse, its organs stop agreeing with each other — liver and muscle and thymus, which normally respond in rough parallel to any insult, came apart in orbit. 11.2% of tissue pairs anticorrelated past −0.10, against 0.0% in my null. I wrote the paper.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p><strong>Aside — the archive.</strong> NASA’s <a href="https://osdr.nasa.gov">Open Science Data Repository</a>, which absorbed the older <a href="https://genelab.nasa.gov/">GeneLab</a>, holds several hundred spaceflight biology experiments, openly licensed, no login, with a documented <a href="https://visualization.osdr.nasa.gov/biodata/api/">public API</a>. The failures below are mine, not the archive’s.</p>
+</div></div><p>Then I checked the null properly and the number went to 13.8%, with the observed value sitting on top of it. <em>p</em> = 0.89.</p>
+<p>That is the easy half of this post. The hard half is that it happened four more times, and that the whole sequence — first file to last — took about twenty-two hours. I never published any of it, so nothing here was retracted. These are abandoned drafts, written fast, with a language model doing much of the analysis and much of the catching.</p>
+<section id="nobody-randomized-which-gene-was-which" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="nobody-randomized-which-gene-was-which">Nobody randomized which gene was which</h2>
+<p>For each experiment I had a vector of per-gene effects. To decide whether two experiments agreed I correlated their vectors, and to decide whether a correlation meant anything I needed a null.</p>
+<p>I built that null by shuffling gene labels. Scramble which gene is which, recompute, repeat.</p>
+<p>Genes are not independent. They come in programs — ramp up the ribosomes and hundreds of ribosomal genes move together, and the same holds for the <a href="https://en.wikipedia.org/wiki/Cell_cycle">cell cycle</a>, inflammation, the stress response. A gene-label shuffle destroys that structure and builds a null where every gene is a free agent. That world has far less run-to-run variability than the real one, so the null collapses to a spike and anything measured against it looks extreme.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p><strong>Aside — competitive vs self-contained.</strong> The shuffle is not a null nobody holds: it is the <em>competitive</em> null of <a href="https://en.wikipedia.org/wiki/Gene_set_enrichment_analysis">GSEA</a> — “is this set more extreme than a random set of the same size?” — used deliberately every day. <a href="https://doi.org/10.1093/bioinformatics/btm051">Goeman and Bühlmann (2007)</a> is the canonical treatment. My error was answering a <em>self-contained</em> question with a competitive one.</p>
+</div></div><div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/motivated-reasoning_null-calibration.png" class="img-fluid figure-img"></p>
+<figcaption>Left: shuffling gene labels gives a null with SD 0.010 against an observed SD of 0.138 — so narrow its bars run off the top. Right: shuffling which mice flew gives SD 0.139, the observed value to within rounding.</figcaption>
+</figure>
+</div>
+<p>The right null shuffles what the experiment randomized: <strong>which animals went to space.</strong> Keep each animal’s profile intact and permute flight-versus-ground within cohort. That null has SD 0.139 against an observed 0.138. There was never anything there.</p>
+<p>One thing survived: tissues agree <em>positively</em> more than chance, 0.232 against 0.138. Flying a mouse stresses it, and stress looks like stress across organs. Real, and boring.</p>
+</section>
+<section id="the-reference-was-never-zero" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="the-reference-was-never-zero">The reference was never zero</h2>
+<p>A second claim said two biological programs moved reciprocally within one group of animals — when one went up the other went down. I compared that against an implied reference of zero, because zero is what “no relationship” means.</p>
+<p>It isn’t what it means here. Random gene sets of matched size and expression, correlated within the same animals, come back at <strong>+0.17 to +0.47</strong>, and in one cohort at 0.00.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p><strong>Aside — why the floor is high.</strong> Any two gene sets measured in the same sample share a large common component before biology says a word: sequencing depth, dissection quality, <a href="https://en.wikipedia.org/wiki/RNA_integrity_number">RNA integrity</a>, and the compositional nature of <a href="https://en.wikipedia.org/wiki/RNA-Seq">RNA-seq</a> counts. Same family as the <a href="https://en.wikipedia.org/wiki/Batch_effect">batch effects</a> that have haunted the field since <a href="https://doi.org/10.1038/nrg2825">Leek et al.&nbsp;2010</a>.</p>
+</div></div><p>Against the right reference the effect does survive, at −0.51 to −0.86 across four cohorts (<em>p</em> = 0.001 to 0.006); a fifth, with three animals per arm, gives −0.21 and nothing significant. A smaller claim than the one I wrote. Both errors have the same shape: a real number compared against a null I assumed rather than measured.</p>
+</section>
+<section id="what-was-left-standing" class="level2">
+<h2 class="anchored" data-anchor-id="what-was-left-standing">What was left standing</h2>
+<p>One finding, in the <a href="https://en.wikipedia.org/wiki/Thymus">thymus</a> — the organ that trains T cells. Across five cohorts from four rodent missions, 37 flown against 40 controls, proliferation markers fell at <em>z</em> = −5.69, past a <a href="https://en.wikipedia.org/wiki/Bonferroni_correction">Bonferroni</a> threshold of 0.0045. Effects here are in log₂ units: −1 means the markers halved.</p>
+<p>A skeptic should ask immediately whether this is known, and largely it is. <a href="https://doi.org/10.1038/s41598-019-56432-9">Horie et al.&nbsp;(2019)</a> flew mice to the ISS and found thymus mass roughly halved and corticosterone doubled, partly rescued by removing the adrenal glands. <a href="https://en.wikipedia.org/wiki/Glucocorticoid">Glucocorticoids</a> kill immature thymocytes outright (<a href="https://doi.org/10.1189/jlb.0108025">Gruver et al.&nbsp;2008</a>). An atrophied thymus in a flown mouse is expected.</p>
+<p>What would be new is the <em>mechanism</em>. Alongside the proliferation drop, markers for the supporting tissue — endothelium, macrophage, fibroblast and the rest, collectively the stroma — all rose. The tidy reading is arithmetic: bulk RNA measures a mixture, so if the thymus loses its dividing thymocytes, every surviving cell type’s share goes up without those cells doing anything.</p>
+<p>Two qualifications I failed to connect. Of eleven marker sets, <strong>only three cleared a specificity check</strong> against expression-matched random sets — and three of the five compartments I just cited are among the eight that failed. Worse, regress proliferation out and cross-cohort agreement collapses from <em>r</em> = 0.294 to <strong>−0.030</strong>. The eleven sets are not eleven findings. They are one axis, reported five times.</p>
+</section>
+<section id="the-holdout-said-no-except-where-it-said-yes" class="level2">
+<h2 class="anchored" data-anchor-id="the-holdout-said-no-except-where-it-said-yes">The holdout said no, except where it said yes</h2>
+<p>I pulled a rat thymus dataset from a 1993 shuttle mission — different species, decade, hardware — and wrote down five predictions before looking.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>prediction</th>
+<th>result</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1</td>
+<td>proliferation falls</td>
+<td>−0.34, <em>p</em> = 0.12</td>
+<td>right direction, not significant</td>
+</tr>
+<tr class="even">
+<td>P2</td>
+<td>coordinated stromal rise</td>
+<td>3 of 5 up, +0.12, <em>p</em> = 0.40</td>
+<td><strong>fail</strong></td>
+</tr>
+<tr class="odd">
+<td>P3</td>
+<td>immature falls, mature rises</td>
+<td>−0.24 (<em>p</em>=0.015); +0.42 (<em>p</em>=0.038)</td>
+<td><strong>pass</strong></td>
+</tr>
+<tr class="even">
+<td>P4</td>
+<td>within-arm reciprocity</td>
+<td>−0.35 vs random +0.58, <em>p</em> = 0.0030</td>
+<td><strong>pass</strong></td>
+</tr>
+<tr class="odd">
+<td>P5</td>
+<td>adjusting for stroma removes it</td>
+<td>−0.34 → −0.28, <em>p</em> = 0.17</td>
+<td><strong>fail</strong></td>
+</tr>
+</tbody>
+</table>
+<p>My first write-up said “it mostly said no” and mentioned neither pass. A later one claimed two passes and named the wrong ones — I credited P5, which failed as written, because what I had actually run was an adjustment for a different covariate than the one I pre-registered. I also had a second holdout, an STS-118 mouse study at <em>r</em> = −0.156, which failed and which I also left out. That omission ran <em>against</em> my story rather than for it, which is worth noting, because it means my errors were not all pointing the same way.</p>
+</section>
+<section id="a-dataset-that-agreed-with-me" class="level2">
+<h2 class="anchored" data-anchor-id="a-dataset-that-agreed-with-me">A dataset that agreed with me</h2>
+<p>A 2026 single-cell atlas had flown mice and sequenced 29 tissues one cell at a time. <a href="https://en.wikipedia.org/wiki/Single-cell_sequencing">Single-cell data</a> can count the cells instead of inferring them.</p>
+<p>The flight thymus came back at <strong>0.4% thymocytes against 68.3% in controls</strong>.</p>
+<p>That is impossible. A thymus that merely halves in weight is still overwhelmingly thymocytes. The flight samples yielded 42 to 277 usable cells against 3,533 to 7,939 in controls. The likeliest reading is that dissociation destroyed the fragile cells and spared the structurally tough ones — though in an atlas with the labeling problems described below, I cannot rule out that something else went wrong with these samples.</p>
+<p>I called this “my hypothesis confirmed beyond anything I would have dared predict.” It wasn’t. Fibroblast (+4.10) and smooth muscle (+7.09) were amplified enormously, but macrophage <strong>inverted</strong> (−3.87), and endothelium and adipocyte sat near zero on samples too small to resolve either way. The artifact did not confirm my hypothesis. It returned a distorted version, amplifying whatever survived the failure — and I reported the flattering reading.</p>
+<p>Then, checking spleen as a control, I found the ground spleen samples contain <strong>kidney</strong>, and the flight kidney samples contain spleen. Run naively, that comparison reports B cells rising from 0.9% to 60.7%. I described it as the two tissues being crossed. They aren’t — within each arm, both labels hold the same tissue, which is substitution rather than transposition. I was about to send the submitting lab a bug report describing a swap that does not exist. I have not sent it yet; it needs rewriting first.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/motivated-reasoning_substitution.jpg" class="img-fluid figure-img"></p>
+<figcaption>Labels pair; contents alternate. A swap of these four jars cannot produce that pattern.</figcaption>
+</figure>
+</div>
+<p>The bone marrow arm from the same mice is intact — stromal fraction 0.8% in both arms — so whatever went wrong was specific to the thymus, not a global failure of the flight animals’ processing.</p>
+</section>
+<section id="the-part-where-i-was-wrong-about-being-wrong" class="level2">
+<h2 class="anchored" data-anchor-id="the-part-where-i-was-wrong-about-being-wrong">The part where I was wrong about being wrong</h2>
+<p>At this point I shelved it and wrote the whole thing up as a failure. Then I did the one thing in this post I would recommend without reservation: I handed the draft and the underlying data files to a reader with no idea what I thought.</p>
+<p>The reader was another instance of Claude, given my output files and explicitly not my conclusions. That detail matters more than it sounds, and I will come back to it.</p>
+<p>It returned four errors, each verified against my own files, and <strong>every one made the retraction cleaner than the record.</strong> Three are above. The fourth mattered.</p>
+<p>I had written that the compositional reading was “the natural reading.” My own dilution model says how far thymocyte markers should fall given the observed stromal rise. In two cohorts it fits. In the two carrying the result it does not come close: RR-9’s stroma rise predicts a fall of −0.05 to −0.23, and the observed proliferation drop is <strong>−2.61</strong>.</p>
+<p>Adjust for composition and RR-6 dies as predicted. RR-9 moves from −2.61 to <strong>−2.40</strong> — the adjustment does essentially nothing — and its thymocyte markers barely move at all (−0.03). Read plainly: the dividing cells are still there and have stopped dividing. A per-cell state change, the opposite of my compositional story, and the only novel thing in the project. I had dismissed it in a sentence without looking, because it did not fit the retraction I had already written.</p>
+<p>So I tried to break it and couldn’t. Arms perfectly separated, ten against ten. Leave any mouse out, −2.53; any gene out, −2.55. Twenty-seven of twenty-eight genes fall. Only 1.2% of all genes move more negatively. Spleen from the same animals shows −0.38.</p>
+<p>Every check I knew how to run, and it held.</p>
+</section>
+<section id="then-i-read-the-husbandry-protocol" class="level2">
+<h2 class="anchored" data-anchor-id="then-i-read-the-husbandry-protocol">Then I read the husbandry protocol</h2>
+<p>RR-9’s mice splashed down in the Pacific, spent about 24 hours getting to the pier, were driven to Loma Linda and given a gait assessment before euthanasia. Glucocorticoids arrest the cell cycle <em>before</em> they kill, so “division stopped, cells still present” is what a day of acute stress should look like.</p>
+<p>I wrote that up as the answer. It was a good ending and it was wrong twice over.</p>
+<p>First, the controls. The protocol says the ground controls were “prematurely terminated” when Hurricane Irma hit Florida in September 2017 — which I read as a damaged control group. Two paragraphs on, the record says those animals were discarded, the study was “rescheduled and begun in May 2018,” and this “resulted in <strong>a different cohort of mice</strong> being used for the GC controls.” Not a damaged control. A nine-month cohort gap, which is worse, and which was on a page I already had open.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/motivated-reasoning_cancelled-controls.jpg" class="img-fluid figure-img"></p>
+<figcaption>The ground study began, was cut short by the storm, and was abandoned. The animals that became the published controls were a different cohort, run the following summer.</figcaption>
+</figure>
+</div>
+<p>Second, the mechanism. I invoked glucocorticoid stress without checking whether I had measured it — and I had, the day before. Glucocorticoid receptor targets in RR-9: <strong>+0.08, <em>p</em> = 0.72.</strong> Flat. In RR-6, where there is no per-cell residual at all, the same markers read +0.93 and +1.10. The stress signature is strong where my story says it shouldn’t be and absent where my story needs it.</p>
+</section>
+<section id="the-last-artifact-was-in-the-instrument" class="level2">
+<h2 class="anchored" data-anchor-id="the-last-artifact-was-in-the-instrument">The last artifact was in the instrument</h2>
+<p>RR-9 could no longer carry a claim. RR-23 could, in principle: its flight animals and <em>two</em> separate ground-control groups were shipped and processed together, which makes the control choice itself testable.</p>
+<p>By this point I had already seen the RR-23 effect, knew its flight arm was bimodal, and knew its depth correlation. So what I did next was not pre-registration, and I shouldn’t dress it up as such: knowing the result, I wrote down in advance which <em>checks</em> would kill it, and committed to the verdicts before running them.</p>
+<p>Four held up. Both ground arms gave large effects, though not equally large. Dropping the three lowest flight mice moved −0.62 to −0.61. Depth changed nothing. Proliferation stayed extreme against matched random sets.</p>
+<p>Then the last one, which asked whether my two ground-control groups differed <em>from each other</em>:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/motivated-reasoning_adjustment-artifact.png" class="img-fluid figure-img"></p>
+<figcaption>The top row is two ground-control groups from the same mission. Measured directly they are indistinguishable. The adjustment moves them apart and calls the gap highly significant. The second row is another no-flight pair, where the adjustment does nothing.</figcaption>
+</figure>
+</div>
+<p>Two groups of mice that never left Earth. Raw, identical — <em>p</em> = 0.95. Put them through my composition adjustment and a highly significant per-cell deficit appears, two-thirds the size of the one I was about to report as a spaceflight finding.</p>
+<p><strong>The adjustment can manufacture the residual.</strong> Can, not does: I have two no-flight contrasts and it happened in one of them. That is thin, and it is thin in the direction of my conclusion, so I am stating it here rather than in a footnote.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/motivated-reasoning_bent-balance.jpg" class="img-fluid figure-img"></p>
+<figcaption>The beam is bent, so the instrument reports a difference between two identical things. Every robustness check I ran was a test of whether it would say the same thing twice.</figcaption>
+</figure>
+</div>
+<p>And the null I was so pleased with could never have caught it. Expression-matched random gene sets test whether <em>this gene set</em> is special. They cannot test whether <em>the adjustment</em> is sound, because the random sets go through the same adjustment and inherit the same artifact. I built a careful control for the one thing that wasn’t wrong.</p>
+</section>
+<section id="what-is-actually-left" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-actually-left">What is actually left</h2>
+<p>Three of my five results failed the same way: the gene shuffle didn’t break co-regulation, the zero reference didn’t measure the floor, the matched-set null didn’t break the adjustment. <strong>Every time, my null preserved the thing I was claiming to detect.</strong> The other two — the dissociation artifact and the substituted samples — were different mistakes, in other people’s data, which I caught myself.</p>
+<p>What survives is smaller and duller than any of my endings. RR-23’s flight animals do show a proliferation drop against a contemporaneous control: −1.73, <em>p</em> = 0.0003, no adjustment required. Thymic involution in flown rodents is real, and it was real in 2019 when someone else measured it properly. Only my <em>interpretation</em> — that the surviving cells had individually stopped dividing — needed the adjustment, and that is the part that died.</p>
+<p>The lesson I expected to write was that artifacts point where your hypothesis points. True: a bad null, an assumed reference, a destroyed sample, a cancelled control group. None produce random noise. They produce whatever your analysis is shaped to find.</p>
+<p>The lesson I did not expect is about what happened after the first retraction. I kept believing whichever story I was currently holding. When I was defending a finding, the errors flattered the finding; when I was defending having been wrong, they flattered the confession; when I had a tidy ending about a hurricane, I stopped checking a page I had already opened. The common factor was not direction. It was that I had an account I liked and quit looking.</p>
+<p>Which brings back the reader. Every one of these was caught the same way — by handing the files to an instance that had my data and not my reasoning. Instances carrying my reasoning agreed with me every time, enthusiastically. That asymmetry is the most useful thing I learned here, and it is cheap to reproduce.</p>
+<p>Three defenses, all of which I now actually run:</p>
+<p><strong>Permute the experimental unit.</strong> If you randomized animals, shuffle animals. A feature-level shuffle in correlated data is not conservative — here it understated the spread fourteenfold.</p>
+<p><strong>Measure the reference.</strong> “Compared to zero” is a claim about your measurement process, and in shared-sample data it is usually false.</p>
+<p><strong>Give the statistic a null <em>contrast</em>, not just a null <em>feature set</em>.</strong> Find two groups that should not differ, run the whole pipeline on them, and see what it reports. It is the cheapest test here and the only one that ended anything.</p>
+<p>A caveat I owe the reader: three of the headline <em>p</em>-values in this post are permutation floors rather than measurements, the macrophage specificity check passes at 0.0375 against a 0.0045 bar I apply elsewhere, and I checked four of that atlas’s 29 tissues and found two of them wrong.</p>
+<p>RR-9’s residual is still about six times larger than the artifact I found, so the artifact does not obviously explain it. But its control group is a different cohort from a different year, which means the question cannot be settled with that data — by me or anyone. I am leaving it unresolved rather than resolving it a sixth time.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/motivated-reasoning_to-a-mouse.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" width="340"></p>
+</figure>
+</div>
+<p>The best laid schemes gang aft agley. <a href="https://en.wikipedia.org/wiki/Robert_Burns">Burns</a> was writing about an actual mouse, whose nest he had just destroyed with a plow, and he had the decency to apologize to it.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Grounding note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>All data are public, from NASA’s <a href="https://osdr.nasa.gov">Open Science Data Repository</a> and the atlas’s <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE295428">GEO mirror</a>. Every number was recomputed from count matrices rather than taken from a published table.</p>
+<p>The mouse-shuffle null removes each arm’s mean, rescales residuals by √(N/(N−2)), and re-splits at random, 2,000 draws; the gene-shuffle null in the same figure is 60 permutation replicates across 465 tissue pairs, so the two are not matched designs and the figure compares only their spreads. Marker sets were fixed before the data were examined. Composition tests use 20,000 permutations within cohort. Adjusted effects are residuals on covariates fitted within arms and scored against random gene sets matched on size and expression decile — a null which, as above, is insufficient alone. Cell-type fractions are marker-score argmax at a 500-UMI threshold: crude, and adequate only for the gross comparisons drawn here.</p>
+<p>The kill criteria were written into the script’s docstring before those checks ran, but after I had seen the effect they were testing. There is no version control on this project, so a reader cannot verify that ordering, and should weigh it accordingly.</p>
+<p>Analysis done with Claude (Anthropic), which proposed the first bad null and then caught it. The audits were separate instances given the files and not the conclusions. The errors, and the decision to shelve, are mine.</p>
+</div>
+</div>
+
+
+</section>
+
+<p><i>© Copyright 2026 Justin Donaldson. Except where otherwise noted, all rights reserved. The views and opinions on this website are my own and do not represent my current or former employers.</i></p></main> <!-- /main -->
+<script>
+// Lab-notebook layout helpers (see style.css).
+document.addEventListener("DOMContentLoaded", function () {
+  // 1. Banner posts: move the description off the image and set it as a dek
+  //    under the title meta, so the banner only carries title + subtitle.
+  var desc = document.querySelector(".quarto-title-banner .description");
+  var header = document.getElementById("title-block-header");
+  if (desc && header) {
+    var dek = document.createElement("p");
+    dek.className = "nb-dek column-body";
+    dek.textContent = desc.textContent.trim();
+    var meta = header.querySelector(".quarto-title-meta");
+    if (meta) { meta.before(dek); } else { header.appendChild(dek); }
+  }
+
+  // 2. Closing ledger sections get a quieter, report-like treatment.
+  var ledger = /^(honest accounting|grounding note|notes|reference|references|sources)\b/i;
+  document.querySelectorAll("main section.level2 > h2").forEach(function (h) {
+    if (ledger.test(h.textContent.trim())) { h.parentElement.classList.add("nb-ledger"); }
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/www\.jjd\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
