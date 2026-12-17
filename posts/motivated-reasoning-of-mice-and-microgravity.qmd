@@ -1,0 +1,187 @@
+---
+title: "Motivated Reasoning: Of Mice and Microgravity"
+subtitle: "In about twenty-two hours I found five results in NASA's spaceflight data. The last artifact was in my own instrument."
+description: "NASA has put $380,000 behind a challenge to find something in three decades of open spaceflight data. I went looking for an entry, found a striking result, and killed it before dinner. Then I was wrong about being wrong, three more times."
+author: "Justin Donaldson"
+date: "2026-12-17"
+image: "images/motivated-reasoning_og_wide.jpg"
+categories:
+  - statistics
+  - reproducibility
+  - genomics
+  - space biology
+---
+
+![With apologies to Steinbeck, Covici·Friede, and the mice. No such novel exists; the jacket is a fabrication, generated for this post.](images/motivated-reasoning_og_wide.jpg)
+
+On 10 December, NASA opened a challenge with $380,000 behind it. The agency has been flying animals to orbit for three decades and giving the results away, much of it never reanalyzed. Go find something in it.
+
+That is a good offer, and I went looking for an entry.
+
+For about six hours, I thought I had one. When you fly a mouse, its organs stop agreeing with each other — liver and muscle and thymus, which normally respond in rough parallel to any insult, came apart in orbit. 11.2% of tissue pairs anticorrelated past −0.10, against 0.0% in my null. I wrote the paper.
+
+::: {.column-margin}
+**Aside — the archive.** NASA's [Open Science Data Repository](https://osdr.nasa.gov), which absorbed the older [GeneLab](https://genelab.nasa.gov/), holds several hundred spaceflight biology experiments, openly licensed, no login, with a documented [public API](https://visualization.osdr.nasa.gov/biodata/api/). The failures below are mine, not the archive's.
+:::
+
+Then I checked the null properly and the number went to 13.8%, with the observed value sitting on top of it. *p* = 0.89.
+
+That is the easy half of this post. The hard half is that it happened four more times, and that the whole sequence — first file to last — took about twenty-two hours. I never published any of it, so nothing here was retracted. These are abandoned drafts, written fast, with a language model doing much of the analysis and much of the catching.
+
+## Nobody randomized which gene was which
+
+For each experiment I had a vector of per-gene effects. To decide whether two experiments agreed I correlated their vectors, and to decide whether a correlation meant anything I needed a null.
+
+I built that null by shuffling gene labels. Scramble which gene is which, recompute, repeat.
+
+Genes are not independent. They come in programs — ramp up the ribosomes and hundreds of ribosomal genes move together, and the same holds for the [cell cycle](https://en.wikipedia.org/wiki/Cell_cycle), inflammation, the stress response. A gene-label shuffle destroys that structure and builds a null where every gene is a free agent. That world has far less run-to-run variability than the real one, so the null collapses to a spike and anything measured against it looks extreme.
+
+::: {.column-margin}
+**Aside — competitive vs self-contained.** The shuffle is not a null nobody holds: it is the *competitive* null of [GSEA](https://en.wikipedia.org/wiki/Gene_set_enrichment_analysis) — "is this set more extreme than a random set of the same size?" — used deliberately every day. [Goeman and Bühlmann (2007)](https://doi.org/10.1093/bioinformatics/btm051) is the canonical treatment. My error was answering a *self-contained* question with a competitive one.
+:::
+
+![Left: shuffling gene labels gives a null with SD 0.010 against an observed SD of 0.138 — so narrow its bars run off the top. Right: shuffling which mice flew gives SD 0.139, the observed value to within rounding.](images/motivated-reasoning_null-calibration.png)
+
+The right null shuffles what the experiment randomized: **which animals went to space.** Keep each animal's profile intact and permute flight-versus-ground within cohort. That null has SD 0.139 against an observed 0.138. There was never anything there.
+
+One thing survived: tissues agree *positively* more than chance, 0.232 against 0.138. Flying a mouse stresses it, and stress looks like stress across organs. Real, and boring.
+
+## The reference was never zero
+
+A second claim said two biological programs moved reciprocally within one group of animals — when one went up the other went down. I compared that against an implied reference of zero, because zero is what "no relationship" means.
+
+It isn't what it means here. Random gene sets of matched size and expression, correlated within the same animals, come back at **+0.17 to +0.47**, and in one cohort at 0.00.
+
+::: {.column-margin}
+**Aside — why the floor is high.** Any two gene sets measured in the same sample share a large common component before biology says a word: sequencing depth, dissection quality, [RNA integrity](https://en.wikipedia.org/wiki/RNA_integrity_number), and the compositional nature of [RNA-seq](https://en.wikipedia.org/wiki/RNA-Seq) counts. Same family as the [batch effects](https://en.wikipedia.org/wiki/Batch_effect) that have haunted the field since [Leek et al. 2010](https://doi.org/10.1038/nrg2825).
+:::
+
+Against the right reference the effect does survive, at −0.51 to −0.86 across four cohorts (*p* = 0.001 to 0.006); a fifth, with three animals per arm, gives −0.21 and nothing significant. A smaller claim than the one I wrote. Both errors have the same shape: a real number compared against a null I assumed rather than measured.
+
+## What was left standing
+
+One finding, in the [thymus](https://en.wikipedia.org/wiki/Thymus) — the organ that trains T cells. Across five cohorts from four rodent missions, 37 flown against 40 controls, proliferation markers fell at *z* = −5.69, past a [Bonferroni](https://en.wikipedia.org/wiki/Bonferroni_correction) threshold of 0.0045. Effects here are in log₂ units: −1 means the markers halved.
+
+A skeptic should ask immediately whether this is known, and largely it is. [Horie et al. (2019)](https://doi.org/10.1038/s41598-019-56432-9) flew mice to the ISS and found thymus mass roughly halved and corticosterone doubled, partly rescued by removing the adrenal glands. [Glucocorticoids](https://en.wikipedia.org/wiki/Glucocorticoid) kill immature thymocytes outright ([Gruver et al. 2008](https://doi.org/10.1189/jlb.0108025)). An atrophied thymus in a flown mouse is expected.
+
+What would be new is the *mechanism*. Alongside the proliferation drop, markers for the supporting tissue — endothelium, macrophage, fibroblast and the rest, collectively the stroma — all rose. The tidy reading is arithmetic: bulk RNA measures a mixture, so if the thymus loses its dividing thymocytes, every surviving cell type's share goes up without those cells doing anything.
+
+Two qualifications I failed to connect. Of eleven marker sets, **only three cleared a specificity check** against expression-matched random sets — and three of the five compartments I just cited are among the eight that failed. Worse, regress proliferation out and cross-cohort agreement collapses from *r* = 0.294 to **−0.030**. The eleven sets are not eleven findings. They are one axis, reported five times.
+
+## The holdout said no, except where it said yes
+
+I pulled a rat thymus dataset from a 1993 shuttle mission — different species, decade, hardware — and wrote down five predictions before looking.
+
+| | prediction | result | |
+|---|---|---|---|
+| P1 | proliferation falls | −0.34, *p* = 0.12 | right direction, not significant |
+| P2 | coordinated stromal rise | 3 of 5 up, +0.12, *p* = 0.40 | **fail** |
+| P3 | immature falls, mature rises | −0.24 (*p*=0.015); +0.42 (*p*=0.038) | **pass** |
+| P4 | within-arm reciprocity | −0.35 vs random +0.58, *p* = 0.0030 | **pass** |
+| P5 | adjusting for stroma removes it | −0.34 → −0.28, *p* = 0.17 | **fail** |
+
+My first write-up said "it mostly said no" and mentioned neither pass. A later one claimed two passes and named the wrong ones — I credited P5, which failed as written, because what I had actually run was an adjustment for a different covariate than the one I pre-registered. I also had a second holdout, an STS-118 mouse study at *r* = −0.156, which failed and which I also left out. That omission ran *against* my story rather than for it, which is worth noting, because it means my errors were not all pointing the same way.
+
+## A dataset that agreed with me
+
+A 2026 single-cell atlas had flown mice and sequenced 29 tissues one cell at a time. [Single-cell data](https://en.wikipedia.org/wiki/Single-cell_sequencing) can count the cells instead of inferring them.
+
+The flight thymus came back at **0.4% thymocytes against 68.3% in controls**.
+
+That is impossible. A thymus that merely halves in weight is still overwhelmingly thymocytes. The flight samples yielded 42 to 277 usable cells against 3,533 to 7,939 in controls. The likeliest reading is that dissociation destroyed the fragile cells and spared the structurally tough ones — though in an atlas with the labeling problems described below, I cannot rule out that something else went wrong with these samples.
+
+I called this "my hypothesis confirmed beyond anything I would have dared predict." It wasn't. Fibroblast (+4.10) and smooth muscle (+7.09) were amplified enormously, but macrophage **inverted** (−3.87), and endothelium and adipocyte sat near zero on samples too small to resolve either way. The artifact did not confirm my hypothesis. It returned a distorted version, amplifying whatever survived the failure — and I reported the flattering reading.
+
+Then, checking spleen as a control, I found the ground spleen samples contain **kidney**, and the flight kidney samples contain spleen. Run naively, that comparison reports B cells rising from 0.9% to 60.7%. I described it as the two tissues being crossed. They aren't — within each arm, both labels hold the same tissue, which is substitution rather than transposition. I was about to send the submitting lab a bug report describing a swap that does not exist. I have not sent it yet; it needs rewriting first.
+
+![Labels pair; contents alternate. A swap of these four jars cannot produce that pattern.](images/motivated-reasoning_substitution.jpg)
+
+The bone marrow arm from the same mice is intact — stromal fraction 0.8% in both arms — so whatever went wrong was specific to the thymus, not a global failure of the flight animals' processing.
+
+## The part where I was wrong about being wrong
+
+At this point I shelved it and wrote the whole thing up as a failure. Then I did the one thing in this post I would recommend without reservation: I handed the draft and the underlying data files to a reader with no idea what I thought.
+
+The reader was another instance of Claude, given my output files and explicitly not my conclusions. That detail matters more than it sounds, and I will come back to it.
+
+It returned four errors, each verified against my own files, and **every one made the retraction cleaner than the record.** Three are above. The fourth mattered.
+
+I had written that the compositional reading was "the natural reading." My own dilution model says how far thymocyte markers should fall given the observed stromal rise. In two cohorts it fits. In the two carrying the result it does not come close: RR-9's stroma rise predicts a fall of −0.05 to −0.23, and the observed proliferation drop is **−2.61**.
+
+Adjust for composition and RR-6 dies as predicted. RR-9 moves from −2.61 to **−2.40** — the adjustment does essentially nothing — and its thymocyte markers barely move at all (−0.03). Read plainly: the dividing cells are still there and have stopped dividing. A per-cell state change, the opposite of my compositional story, and the only novel thing in the project. I had dismissed it in a sentence without looking, because it did not fit the retraction I had already written.
+
+So I tried to break it and couldn't. Arms perfectly separated, ten against ten. Leave any mouse out, −2.53; any gene out, −2.55. Twenty-seven of twenty-eight genes fall. Only 1.2% of all genes move more negatively. Spleen from the same animals shows −0.38.
+
+Every check I knew how to run, and it held.
+
+## Then I read the husbandry protocol
+
+RR-9's mice splashed down in the Pacific, spent about 24 hours getting to the pier, were driven to Loma Linda and given a gait assessment before euthanasia. Glucocorticoids arrest the cell cycle *before* they kill, so "division stopped, cells still present" is what a day of acute stress should look like.
+
+I wrote that up as the answer. It was a good ending and it was wrong twice over.
+
+First, the controls. The protocol says the ground controls were "prematurely terminated" when Hurricane Irma hit Florida in September 2017 — which I read as a damaged control group. Two paragraphs on, the record says those animals were discarded, the study was "rescheduled and begun in May 2018," and this "resulted in **a different cohort of mice** being used for the GC controls." Not a damaged control. A nine-month cohort gap, which is worse, and which was on a page I already had open.
+
+![The ground study began, was cut short by the storm, and was abandoned. The animals that became the published controls were a different cohort, run the following summer.](images/motivated-reasoning_cancelled-controls.jpg)
+
+Second, the mechanism. I invoked glucocorticoid stress without checking whether I had measured it — and I had, the day before. Glucocorticoid receptor targets in RR-9: **+0.08, *p* = 0.72.** Flat. In RR-6, where there is no per-cell residual at all, the same markers read +0.93 and +1.10. The stress signature is strong where my story says it shouldn't be and absent where my story needs it.
+
+## The last artifact was in the instrument
+
+RR-9 could no longer carry a claim. RR-23 could, in principle: its flight animals and *two* separate ground-control groups were shipped and processed together, which makes the control choice itself testable.
+
+By this point I had already seen the RR-23 effect, knew its flight arm was bimodal, and knew its depth correlation. So what I did next was not pre-registration, and I shouldn't dress it up as such: knowing the result, I wrote down in advance which *checks* would kill it, and committed to the verdicts before running them.
+
+Four held up. Both ground arms gave large effects, though not equally large. Dropping the three lowest flight mice moved −0.62 to −0.61. Depth changed nothing. Proliferation stayed extreme against matched random sets.
+
+Then the last one, which asked whether my two ground-control groups differed *from each other*:
+
+![The top row is two ground-control groups from the same mission. Measured directly they are indistinguishable. The adjustment moves them apart and calls the gap highly significant. The second row is another no-flight pair, where the adjustment does nothing.](images/motivated-reasoning_adjustment-artifact.png)
+
+Two groups of mice that never left Earth. Raw, identical — *p* = 0.95. Put them through my composition adjustment and a highly significant per-cell deficit appears, two-thirds the size of the one I was about to report as a spaceflight finding.
+
+**The adjustment can manufacture the residual.** Can, not does: I have two no-flight contrasts and it happened in one of them. That is thin, and it is thin in the direction of my conclusion, so I am stating it here rather than in a footnote.
+
+![The beam is bent, so the instrument reports a difference between two identical things. Every robustness check I ran was a test of whether it would say the same thing twice.](images/motivated-reasoning_bent-balance.jpg)
+
+And the null I was so pleased with could never have caught it. Expression-matched random gene sets test whether *this gene set* is special. They cannot test whether *the adjustment* is sound, because the random sets go through the same adjustment and inherit the same artifact. I built a careful control for the one thing that wasn't wrong.
+
+## What is actually left
+
+Three of my five results failed the same way: the gene shuffle didn't break co-regulation, the zero reference didn't measure the floor, the matched-set null didn't break the adjustment. **Every time, my null preserved the thing I was claiming to detect.** The other two — the dissociation artifact and the substituted samples — were different mistakes, in other people's data, which I caught myself.
+
+What survives is smaller and duller than any of my endings. RR-23's flight animals do show a proliferation drop against a contemporaneous control: −1.73, *p* = 0.0003, no adjustment required. Thymic involution in flown rodents is real, and it was real in 2019 when someone else measured it properly. Only my *interpretation* — that the surviving cells had individually stopped dividing — needed the adjustment, and that is the part that died.
+
+The lesson I expected to write was that artifacts point where your hypothesis points. True: a bad null, an assumed reference, a destroyed sample, a cancelled control group. None produce random noise. They produce whatever your analysis is shaped to find.
+
+The lesson I did not expect is about what happened after the first retraction. I kept believing whichever story I was currently holding. When I was defending a finding, the errors flattered the finding; when I was defending having been wrong, they flattered the confession; when I had a tidy ending about a hurricane, I stopped checking a page I had already opened. The common factor was not direction. It was that I had an account I liked and quit looking.
+
+Which brings back the reader. Every one of these was caught the same way — by handing the files to an instance that had my data and not my reasoning. Instances carrying my reasoning agreed with me every time, enthusiastically. That asymmetry is the most useful thing I learned here, and it is cheap to reproduce.
+
+Three defenses, all of which I now actually run:
+
+**Permute the experimental unit.** If you randomized animals, shuffle animals. A feature-level shuffle in correlated data is not conservative — here it understated the spread fourteenfold.
+
+**Measure the reference.** "Compared to zero" is a claim about your measurement process, and in shared-sample data it is usually false.
+
+**Give the statistic a null *contrast*, not just a null *feature set*.** Find two groups that should not differ, run the whole pipeline on them, and see what it reports. It is the cheapest test here and the only one that ended anything.
+
+A caveat I owe the reader: three of the headline *p*-values in this post are permutation floors rather than measurements, the macrophage specificity check passes at 0.0375 against a 0.0045 bar I apply elsewhere, and I checked four of that atlas's 29 tissues and found two of them wrong.
+
+RR-9's residual is still about six times larger than the artifact I found, so the artifact does not obviously explain it. But its control group is a different cohort from a different year, which means the question cannot be settled with that data — by me or anyone. I am leaving it unresolved rather than resolving it a sixth time.
+
+![](images/motivated-reasoning_to-a-mouse.jpg){width=340 fig-align="center"}
+
+The best laid schemes gang aft agley. [Burns](https://en.wikipedia.org/wiki/Robert_Burns) was writing about an actual mouse, whose nest he had just destroyed with a plow, and he had the decency to apologize to it.
+
+::: {.callout-note}
+## Grounding note
+
+All data are public, from NASA's [Open Science Data Repository](https://osdr.nasa.gov) and the atlas's [GEO mirror](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE295428). Every number was recomputed from count matrices rather than taken from a published table.
+
+The mouse-shuffle null removes each arm's mean, rescales residuals by √(N/(N−2)), and re-splits at random, 2,000 draws; the gene-shuffle null in the same figure is 60 permutation replicates across 465 tissue pairs, so the two are not matched designs and the figure compares only their spreads. Marker sets were fixed before the data were examined. Composition tests use 20,000 permutations within cohort. Adjusted effects are residuals on covariates fitted within arms and scored against random gene sets matched on size and expression decile — a null which, as above, is insufficient alone. Cell-type fractions are marker-score argmax at a 500-UMI threshold: crude, and adequate only for the gross comparisons drawn here.
+
+The kill criteria were written into the script's docstring before those checks ran, but after I had seen the effect they were testing. There is no version control on this project, so a reader cannot verify that ordering, and should weigh it accordingly.
+
+Analysis done with Claude (Anthropic), which proposed the first bad null and then caught it. The audits were separate instances given the files and not the conclusions. The errors, and the decision to shelve, are mine.
+:::
