@@ -10,6 +10,11 @@ permissions:
     contents: write
     pages: write
 
+# Several pushes in a row only need the last one built; cancel superseded runs.
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
+
 jobs:
   build-deploy:
     runs-on: ubuntu-latest
@@ -20,11 +25,10 @@ jobs:
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
-        with:
-          # To install LaTeX to build PDF book
-          tinytex: true
-          # uncomment below and fill to pin a version
-          # version: SPECIFIC-QUARTO-VERSION-HERE
+        # No tinytex: nothing here renders through LaTeX. The only pdf outputs are
+        # cv.qmd and resume.qmd, and both set `pdf-engine: weasyprint` (HTML -> PDF).
+        # Re-enable it if a future document declares a LaTeX-backed pdf format.
+        # To pin a Quarto version, add:  with: { version: "1.x.y" }
       - name: Install pandoc, python and weasyprint + depencencies
         run: |
           sudo python3 -m pip install WeasyPrint
