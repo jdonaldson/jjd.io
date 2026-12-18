@@ -2,82 +2,82 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.jjd.io/index.html</loc>
-    <lastmod>2026-12-17T19:51:06.748Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jjd.io/posts/semantic-frames.html</loc>
-    <lastmod>2026-12-17T19:51:06.782Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jjd.io/posts/gudid_landscape.html</loc>
-    <lastmod>2026-12-17T19:51:06.749Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jjd.io/posts/osgood-epa-language-model.html</loc>
-    <lastmod>2026-12-17T19:51:06.781Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jjd.io/posts/hours_above_replacement.html</loc>
-    <lastmod>2026-12-17T19:51:06.750Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jjd.io/posts/no_free_lunch.html</loc>
-    <lastmod>2026-12-17T19:51:06.781Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jjd.io/posts/motivated-reasoning-of-mice-and-microgravity.html</loc>
-    <lastmod>2026-12-17T19:51:06.780Z</lastmod>
+    <lastmod>2026-12-18T02:17:28.837Z</lastmod>
   </url>
   <url>
     <loc>https://www.jjd.io/posts/claude_vs_kimi_debate.html</loc>
-    <lastmod>2026-12-17T19:51:06.749Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jjd.io/posts/swollm-bbh-leaderboard.html</loc>
-    <lastmod>2026-12-17T19:51:06.782Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jjd.io/viz/index.html</loc>
-    <lastmod>2026-12-17T19:51:06.783Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jjd.io/about.html</loc>
-    <lastmod>2026-12-17T19:51:06.729Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jjd.io/cv.html</loc>
-    <lastmod>2026-12-17T19:51:06.730Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jjd.io/resume.html</loc>
-    <lastmod>2026-12-17T19:51:06.782Z</lastmod>
+    <lastmod>2026-12-18T02:17:28.839Z</lastmod>
   </url>
   <url>
     <loc>https://www.jjd.io/posts/two-witnesses-for-sarcasm.html</loc>
-    <lastmod>2026-12-17T19:51:06.782Z</lastmod>
+    <lastmod>2026-12-18T02:17:28.866Z</lastmod>
   </url>
   <url>
     <loc>https://www.jjd.io/posts/rumpus.html</loc>
-    <lastmod>2026-12-17T19:51:06.781Z</lastmod>
+    <lastmod>2026-12-18T02:17:28.866Z</lastmod>
   </url>
   <url>
-    <loc>https://www.jjd.io/posts/intelligence_chases_chaos.html</loc>
-    <lastmod>2026-12-17T19:51:06.779Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jjd.io/posts/a-resolution-dial-for-e-means.html</loc>
-    <lastmod>2026-12-17T19:51:06.749Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jjd.io/posts/quarto.html</loc>
-    <lastmod>2026-12-17T19:51:06.781Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jjd.io/posts/semantic-proprioception-demo.html</loc>
-    <lastmod>2026-12-17T19:51:06.782Z</lastmod>
+    <loc>https://www.jjd.io/posts/osgood-epa-language-model.html</loc>
+    <lastmod>2026-12-18T02:17:28.866Z</lastmod>
   </url>
   <url>
     <loc>https://www.jjd.io/posts/book_bot.html</loc>
-    <lastmod>2026-12-17T19:51:06.749Z</lastmod>
+    <lastmod>2026-12-18T02:17:28.839Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jjd.io/posts/a-resolution-dial-for-e-means.html</loc>
+    <lastmod>2026-12-18T02:17:28.839Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jjd.io/posts/no_free_lunch.html</loc>
+    <lastmod>2026-12-18T02:17:28.866Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jjd.io/posts/semantic-proprioception-demo.html</loc>
+    <lastmod>2026-12-18T02:17:28.866Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jjd.io/viz/index.html</loc>
+    <lastmod>2026-12-18T02:17:28.867Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jjd.io/about.html</loc>
+    <lastmod>2026-12-18T02:17:28.823Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jjd.io/resume.html</loc>
+    <lastmod>2026-12-18T02:17:28.866Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jjd.io/posts/semantic-frames.html</loc>
+    <lastmod>2026-12-18T02:17:28.866Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jjd.io/posts/quarto.html</loc>
+    <lastmod>2026-12-18T02:17:28.866Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jjd.io/posts/hours_above_replacement.html</loc>
+    <lastmod>2026-12-18T02:17:28.839Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jjd.io/posts/motivated-reasoning-of-mice-and-microgravity.html</loc>
+    <lastmod>2026-12-18T02:17:28.864Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jjd.io/posts/gudid_landscape.html</loc>
+    <lastmod>2026-12-18T02:17:28.839Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jjd.io/posts/swollm-bbh-leaderboard.html</loc>
+    <lastmod>2026-12-18T02:17:28.866Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jjd.io/posts/intelligence_chases_chaos.html</loc>
+    <lastmod>2026-12-18T02:17:28.864Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jjd.io/cv.html</loc>
+    <lastmod>2026-12-18T02:17:28.824Z</lastmod>
   </url>
 </urlset>

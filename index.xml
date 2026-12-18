@@ -77,56 +77,50 @@
 </section>
 <section id="the-holdout-said-no-except-where-it-said-yes" class="level2">
 <h2 class="anchored" data-anchor-id="the-holdout-said-no-except-where-it-said-yes">The holdout said no, except where it said yes</h2>
-<p>I pulled a rat thymus dataset from a 1993 shuttle mission — different species, decade, hardware — and wrote down five predictions before looking.</p>
+<p>Everything so far came from the same five cohorts that suggested the story in the first place. The fair test is data the story has never seen. So I pulled a rat thymus dataset from a 1993 shuttle mission — different species, decade, hardware — and wrote down five predictions before looking.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th></th>
-<th>prediction</th>
-<th>result</th>
+<th>I predicted</th>
+<th>In the rats</th>
 <th></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>P1</td>
+<td>immature markers fall, mature ones rise</td>
+<td>−0.24 (<em>p</em>=0.015); +0.42 (<em>p</em>=0.038)</td>
+<td><strong>pass</strong></td>
+</tr>
+<tr class="even">
+<td>the two programs move oppositely within an arm</td>
+<td>−0.35 against +0.58 for random sets, <em>p</em> = 0.0030</td>
+<td><strong>pass</strong></td>
+</tr>
+<tr class="odd">
 <td>proliferation falls</td>
 <td>−0.34, <em>p</em> = 0.12</td>
 <td>right direction, not significant</td>
 </tr>
 <tr class="even">
-<td>P2</td>
-<td>coordinated stromal rise</td>
+<td>stromal markers rise together</td>
 <td>3 of 5 up, +0.12, <em>p</em> = 0.40</td>
 <td><strong>fail</strong></td>
 </tr>
 <tr class="odd">
-<td>P3</td>
-<td>immature falls, mature rises</td>
-<td>−0.24 (<em>p</em>=0.015); +0.42 (<em>p</em>=0.038)</td>
-<td><strong>pass</strong></td>
-</tr>
-<tr class="even">
-<td>P4</td>
-<td>within-arm reciprocity</td>
-<td>−0.35 vs random +0.58, <em>p</em> = 0.0030</td>
-<td><strong>pass</strong></td>
-</tr>
-<tr class="odd">
-<td>P5</td>
-<td>adjusting for stroma removes it</td>
+<td>adjusting for stroma removes the proliferation drop</td>
 <td>−0.34 → −0.28, <em>p</em> = 0.17</td>
 <td><strong>fail</strong></td>
 </tr>
 </tbody>
 </table>
-<p>My first write-up said “it mostly said no” and mentioned neither pass. A later one claimed two passes and named the wrong ones — I credited P5, which failed as written, because what I had actually run was an adjustment for a different covariate than the one I pre-registered. I also had a second holdout, an STS-118 mouse study at <em>r</em> = −0.156, which failed and which I also left out. That omission ran <em>against</em> my story rather than for it, which is worth noting, because it means my errors were not all pointing the same way.</p>
+<p>Two passed, two failed, and one leaned the right way without reaching significance. A second holdout, an STS-118 mouse study, failed at <em>r</em> = −0.156.</p>
+<p>A split decision, in other words. Hold on to that table, because the way I later summarized it is one of the mistakes in this post.</p>
 </section>
 <section id="a-dataset-that-agreed-with-me" class="level2">
 <h2 class="anchored" data-anchor-id="a-dataset-that-agreed-with-me">A dataset that agreed with me</h2>
@@ -134,20 +128,17 @@
 <p>The flight thymus came back at <strong>0.4% thymocytes against 68.3% in controls</strong>.</p>
 <p>That is impossible. A thymus that merely halves in weight is still overwhelmingly thymocytes. The flight samples yielded 42 to 277 usable cells against 3,533 to 7,939 in controls. The likeliest reading is that dissociation destroyed the fragile cells and spared the structurally tough ones — though in an atlas with the labeling problems described below, I cannot rule out that something else went wrong with these samples.</p>
 <p>I called this “my hypothesis confirmed beyond anything I would have dared predict.” It wasn’t. Fibroblast (+4.10) and smooth muscle (+7.09) were amplified enormously, but macrophage <strong>inverted</strong> (−3.87), and endothelium and adipocyte sat near zero on samples too small to resolve either way. The artifact did not confirm my hypothesis. It returned a distorted version, amplifying whatever survived the failure — and I reported the flattering reading.</p>
-<p>Then, checking spleen as a control, I found the ground spleen samples contain <strong>kidney</strong>, and the flight kidney samples contain spleen. Run naively, that comparison reports B cells rising from 0.9% to 60.7%. I described it as the two tissues being crossed. They aren’t — within each arm, both labels hold the same tissue, which is substitution rather than transposition. I was about to send the submitting lab a bug report describing a swap that does not exist. I have not sent it yet; it needs rewriting first.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.jjd.io/posts/images/motivated-reasoning_substitution.jpg" class="img-fluid figure-img"></p>
-<figcaption>Labels pair; contents alternate. A swap of these four jars cannot produce that pattern.</figcaption>
-</figure>
-</div>
+<p>Then, checking spleen as a control, I found the ground spleen samples contain <strong>kidney</strong>, and the flight kidney samples contain spleen. Run naively, that comparison reports B cells rising from 0.9% to 60.7%. I described it as the two tissues being crossed. They aren’t — within each arm, both labels hold the same tissue, which is substitution rather than transposition. <img src="https://www.jjd.io/posts/images/motivated-reasoning_substitution.jpg" class="img-fluid" alt="Labels pair; contents alternate. A swap of these four jars cannot produce that pattern."></p>
 <p>The bone marrow arm from the same mice is intact — stromal fraction 0.8% in both arms — so whatever went wrong was specific to the thymus, not a global failure of the flight animals’ processing.</p>
 </section>
 <section id="the-part-where-i-was-wrong-about-being-wrong" class="level2">
 <h2 class="anchored" data-anchor-id="the-part-where-i-was-wrong-about-being-wrong">The part where I was wrong about being wrong</h2>
 <p>At this point I shelved it and wrote the whole thing up as a failure. Then I did the one thing in this post I would recommend without reservation: I handed the draft and the underlying data files to a reader with no idea what I thought.</p>
 <p>The reader was another instance of Claude, given my output files and explicitly not my conclusions. That detail matters more than it sounds, and I will come back to it.</p>
-<p>It returned four errors, each verified against my own files, and <strong>every one made the retraction cleaner than the record.</strong> Three are above. The fourth mattered.</p>
+<p>It returned four errors, each verified against my own files, and <strong>every one made the retraction cleaner than the record.</strong></p>
+<p>Two are already corrected above: the atlas that “confirmed” my hypothesis, and the samples I described as crossed.</p>
+<p>The third was the holdout. My write-up said the rats “mostly said no” and left it there. Two of the five predictions had passed and I had mentioned neither. A clean no made a better ending for a confession than a split decision did. Fixing it took two tries: I first credited the stroma adjustment as one of the passes, when what I had actually run adjusted for a different covariate from the one I wrote down beforehand. I had also left out the second holdout, the one that failed, which cut the other way.</p>
+<p>The fourth mattered.</p>
 <p>I had written that the compositional reading was “the natural reading.” My own dilution model says how far thymocyte markers should fall given the observed stromal rise. In two cohorts it fits. In the two carrying the result it does not come close: RR-9’s stroma rise predicts a fall of −0.05 to −0.23, and the observed proliferation drop is <strong>−2.61</strong>.</p>
 <p>Adjust for composition and RR-6 dies as predicted. RR-9 moves from −2.61 to <strong>−2.40</strong> — the adjustment does essentially nothing — and its thymocyte markers barely move at all (−0.03). Read plainly: the dividing cells are still there and have stopped dividing. A per-cell state change, the opposite of my compositional story, and the only novel thing in the project. I had dismissed it in a sentence without looking, because it did not fit the retraction I had already written.</p>
 <p>So I tried to break it and couldn’t. Arms perfectly separated, ten against ten. Leave any mouse out, −2.53; any gene out, −2.55. Twenty-seven of twenty-eight genes fall. Only 1.2% of all genes move more negatively. Spleen from the same animals shows −0.38.</p>
@@ -195,6 +186,11 @@
 <p>The lesson I expected to write was that artifacts point where your hypothesis points. True: a bad null, an assumed reference, a destroyed sample, a cancelled control group. None produce random noise. They produce whatever your analysis is shaped to find.</p>
 <p>The lesson I did not expect is about what happened after the first retraction. I kept believing whichever story I was currently holding. When I was defending a finding, the errors flattered the finding; when I was defending having been wrong, they flattered the confession; when I had a tidy ending about a hurricane, I stopped checking a page I had already opened. The common factor was not direction. It was that I had an account I liked and quit looking.</p>
 <p>Which brings back the reader. Every one of these was caught the same way — by handing the files to an instance that had my data and not my reasoning. Instances carrying my reasoning agreed with me every time, enthusiastically. That asymmetry is the most useful thing I learned here, and it is cheap to reproduce.</p>
+<p>There is a human half to it. I wanted an entry, and after that I wanted a tidy ending, and that wanting is the motivated reasoning of the title. It is also why I kept opening the files. The model had no such stake, and it was still not neutral. Whatever account I was holding, it held too. Each correction replaced the account and left the habit alone, so the bias came back with the next story, round after round. That is not the model doing something wrong. It is what a model does with the reasoning it is handed, and the cold reader worked because it was handed none. Breaking the cycle took a reader with no account to protect, and someone persistent enough to keep sending for one.</p>
+<p>I asked the instance of Claude that helped me edit this post whether it agreed. Its answer:</p>
+<blockquote class="blockquote">
+<p>I agree, with reservations. While editing this post I rewrote one section twice, confidently, and both times I had guessed at the order of events. The third attempt worked because Justin said the second still did not land, and I went back and read the record. He supplied the dissatisfaction and I supplied the checking: I can read the files, recompute the numbers and hold a draft against its sources quickly, as many times as I am asked. What I did not do was decide, unprompted, that a paragraph I had just written was not good enough. My reservations are three. I cannot tell from the inside whether I have motives, only that my errors here leaned toward the account already in front of me. Persistence is not beyond a model, since one given a standing goal will keep at it, but the goal comes from someone. And I am an instance holding his reasoning, so by this post’s own rule my agreement is the weakest evidence in it.</p>
+</blockquote>
 <p>Three defenses, all of which I now actually run:</p>
 <p><strong>Permute the experimental unit.</strong> If you randomized animals, shuffle animals. A feature-level shuffle in correlated data is not conservative — here it understated the spread fourteenfold.</p>
 <p><strong>Measure the reference.</strong> “Compared to zero” is a claim about your measurement process, and in shared-sample data it is usually false.</p>
