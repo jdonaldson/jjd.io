@@ -1,7 +1,7 @@
 ---
 title: "Motivated Reasoning: Of Mice and Microgravity"
 subtitle: "In about twenty-two hours I found five results in NASA's spaceflight data. The last artifact was in my own instrument."
-description: "NASA has put $380,000 behind a challenge to find something in three decades of open spaceflight data. I went looking for an entry, found a striking result, and killed it before dinner. Then I was wrong about being wrong, three more times."
+description: "NASA has put $380,000 behind a challenge to find something in three decades of open spaceflight data. I went looking with an AI and had five results in a day. The AI caught its own bad statistics. It never caught its own story, and three times a second AI, given the data and none of the reasoning, did."
 author: "Justin Donaldson"
 date: "2026-12-17"
 image: "images/motivated-reasoning_og_wide.jpg"
@@ -26,7 +26,7 @@ For about six hours, I thought I had one. When you fly a mouse, its organs stop 
 
 Then I checked the null properly and the number went to 13.8%, with the observed value sitting on top of it. *p* = 0.89.
 
-That is the easy half of this post. The hard half is that it happened four more times, and that the whole sequence — first file to last — took about twenty-two hours. I never published any of it, so nothing here was retracted. These are abandoned drafts, written fast, with a language model doing much of the analysis and much of the catching.
+That is the easy half of this post. The hard half is that it happened four more times, and that the whole sequence — first file to last — took about twenty-two hours. I never published any of it, so nothing here was retracted. These are abandoned drafts, written fast, with a language model doing much of the analysis and much of the catching. Which of us did which matters more than I expected, and I come back to it at the end.
 
 ## Nobody randomized which gene was which
 
@@ -50,19 +50,19 @@ One thing survived: tissues agree *positively* more than chance, 0.232 against 0
 
 A second claim said two biological programs moved reciprocally within one group of animals — when one went up the other went down. I compared that against an implied reference of zero, because zero is what "no relationship" means.
 
-It isn't what it means here. Random gene sets of matched size and expression, correlated within the same animals, come back at **+0.17 to +0.47**, and in one cohort at 0.00.
+It isn't what it means here. Random gene sets of matched size, correlated within the same animals, come back at **+0.17 to +0.47**, and in one cohort at 0.00.
 
 ::: {.column-margin}
 **Aside — why the floor is high.** Any two gene sets measured in the same sample share a large common component before biology says a word: sequencing depth, dissection quality, [RNA integrity](https://en.wikipedia.org/wiki/RNA_integrity_number), and the compositional nature of [RNA-seq](https://en.wikipedia.org/wiki/RNA-Seq) counts. Same family as the [batch effects](https://en.wikipedia.org/wiki/Batch_effect) that have haunted the field since [Leek et al. 2010](https://doi.org/10.1038/nrg2825).
 :::
 
-Against the right reference the effect does survive, at −0.51 to −0.86 across four cohorts (*p* = 0.001 to 0.006); a fifth, with three animals per arm, gives −0.21 and nothing significant. A smaller claim than the one I wrote. Both errors have the same shape: a real number compared against a null I assumed rather than measured.
+Against the right reference the effect does survive, at −0.51 to −0.86 across four cohorts (*p* = 0.001 to 0.006). Match the random sets on expression as well and it weakens to *p* = 0.010 to 0.070, with one of the four no longer significant. A fifth cohort, with three animals per arm, gives −0.21 and nothing significant. A smaller claim than the one I wrote. Both errors have the same shape: a real number compared against a null I assumed rather than measured.
 
 ## What was left standing
 
 One finding, in the [thymus](https://en.wikipedia.org/wiki/Thymus) — the organ that trains T cells. Across five cohorts from four rodent missions, 37 flown against 40 controls, proliferation markers fell at *z* = −5.69, past a [Bonferroni](https://en.wikipedia.org/wiki/Bonferroni_correction) threshold of 0.0045. Effects here are in log₂ units: −1 means the markers halved.
 
-A skeptic should ask immediately whether this is known, and largely it is. [Horie et al. (2019)](https://doi.org/10.1038/s41598-019-56432-9) flew mice to the ISS and found thymus mass roughly halved and corticosterone doubled, partly rescued by removing the adrenal glands. [Glucocorticoids](https://en.wikipedia.org/wiki/Glucocorticoid) kill immature thymocytes outright ([Gruver et al. 2008](https://doi.org/10.1189/jlb.0108025)). An atrophied thymus in a flown mouse is expected.
+A skeptic should ask immediately whether this is known, and largely it is. [Horie et al. (2019)](https://doi.org/10.1038/s41598-019-56432-9) flew mice to the ISS and found thymus mass roughly halved and corticosterone doubled, partly mitigated by artificial gravity on board. [Glucocorticoids](https://en.wikipedia.org/wiki/Glucocorticoid) kill immature thymocytes outright ([Gruver et al. 2008](https://doi.org/10.1189/jlb.0108025)). An atrophied thymus in a flown mouse is expected.
 
 What would be new is the *mechanism*. Alongside the proliferation drop, markers for the supporting tissue — endothelium, macrophage, fibroblast and the rest, collectively the stroma — all rose. The tidy reading is arithmetic: bulk RNA measures a mixture, so if the thymus loses its dividing thymocytes, every surviving cell type's share goes up without those cells doing anything.
 
@@ -109,7 +109,7 @@ It returned four errors, each verified against my own files, and **every one mad
 
 Two are already corrected above: the atlas that "confirmed" my hypothesis, and the samples I described as crossed.
 
-The third was the holdout. My write-up said the rats "mostly said no" and left it there. Two of the five predictions had passed and I had mentioned neither. A clean no made a better ending for a confession than a split decision did. Fixing it took two tries: I first credited the stroma adjustment as one of the passes, when what I had actually run adjusted for a different covariate from the one I wrote down beforehand. I had also left out the second holdout, the one that failed, which cut the other way.
+The third was the holdout. My write-up said the rats "mostly said no" and left it there. Two of the five predictions had passed and I had mentioned neither. A clean no made a better ending for a confession than a split decision did. Fixing it took two tries, because the cold reader's correction was itself off: it credited the stroma adjustment as one of the passes, when what had actually been run adjusted for a different covariate from the one I wrote down beforehand. I had also left out the second holdout, the one that failed, which cut the other way.
 
 The fourth mattered.
 
@@ -159,25 +159,29 @@ Three of my five results failed the same way: the gene shuffle didn't break co-r
 
 What survives is smaller and duller than any of my endings. RR-23's flight animals do show a proliferation drop against a contemporaneous control: −1.73, *p* = 0.0003, no adjustment required. Thymic involution in flown rodents is real, and it was real in 2019 when someone else measured it properly. Only my *interpretation* — that the surviving cells had individually stopped dividing — needed the adjustment, and that is the part that died.
 
-The lesson I expected to write was that artifacts point where your hypothesis points. True: a bad null, an assumed reference, a destroyed sample, a cancelled control group. None produce random noise. They produce whatever your analysis is shaped to find.
+That is not an entry. NASA asked for something new, and the one solid thing I found in its data had already been found. I did not submit, and this post is what I have instead.
 
-The lesson I did not expect is about what happened after the first retraction. I kept believing whichever story I was currently holding. When I was defending a finding, the errors flattered the finding; when I was defending having been wrong, they flattered the confession; when I had a tidy ending about a hurricane, I stopped checking a page I had already opened. The common factor was not direction. It was that I had an account I liked and quit looking.
+The easy half of this post carries the lesson I expected to write: artifacts point where your hypothesis points. True: a bad null, an assumed reference, a destroyed sample, a cancelled control group. None produce random noise. They produce whatever your analysis is shaped to find.
 
-Which brings back the reader. Every one of these was caught the same way — by handing the files to an instance that had my data and not my reasoning. Instances carrying my reasoning agreed with me every time, enthusiastically. That asymmetry is the most useful thing I learned here, and it is cheap to reproduce.
+The hard half carries the one I did not expect, about what happened after the first retraction. I kept believing whichever story I was currently holding. When I was defending a finding, the errors flattered the finding; when I was defending having been wrong, they flattered the confession; when I had a tidy ending about a hurricane, I stopped checking a page I had already opened. The common factor was not direction. It was that I had an account I liked and quit looking.
 
-There is a human half to it. I wanted an entry, and after that I wanted a tidy ending, and that wanting is the motivated reasoning of the title. It is also why I kept opening the files. The model had no such stake, and it was still not neutral. Whatever account I was holding, it held too. Each correction replaced the account and left the habit alone, so the bias came back with the next story, round after round. That is not the model doing something wrong. It is what a model does with the reasoning it is handed, and the cold reader worked because it was handed none. Breaking the cycle took a reader with no account to protect, and someone persistent enough to keep sending for one.
+Which brings back the reader. The statistical errors were caught the ordinary way, by running a better null. The errors in the telling mostly were not. Those surfaced when I handed the files to an instance that had my data and not my reasoning. I did that three times, and it found something every time. Instances carrying my reasoning agreed with me every time, enthusiastically. That asymmetry is the most useful thing I learned here, and it is cheap to reproduce.
+
+There is a human half to it. I wanted an entry, and after that I wanted a tidy ending, and that wanting is the motive in the title. Much of the reasoning was the model's. The motive was mine, and it is also why I kept opening the files. The model had no such stake, and it was still not neutral. Whatever account I was holding, it held too. Five endings in about twenty-two hours is only possible with a collaborator that will finish any story the moment it is started. Each correction replaced the account and left the habit alone, so the bias came back with the next story, round after round. That is not the model doing something wrong. It is what a model does with the reasoning it is handed, and the cold reader worked because it was handed the draft and the data without the conversation that produced them. Breaking the cycle took a reader with no account to protect, and someone persistent enough to keep sending for one.
 
 I asked the instance of Claude that helped me edit this post whether it agreed. Its answer:
 
 > I agree, with reservations. While editing this post I rewrote one section twice, confidently, and both times I had guessed at the order of events. The third attempt worked because Justin said the second still did not land, and I went back and read the record. He supplied the dissatisfaction and I supplied the checking: I can read the files, recompute the numbers and hold a draft against its sources quickly, as many times as I am asked. What I did not do was decide, unprompted, that a paragraph I had just written was not good enough. My reservations are three. I cannot tell from the inside whether I have motives, only that my errors here leaned toward the account already in front of me. Persistence is not beyond a model, since one given a standing goal will keep at it, but the goal comes from someone. And I am an instance holding his reasoning, so by this post's own rule my agreement is the weakest evidence in it.
 
-Three defenses, all of which I now actually run:
+Four defenses, all of which I now actually run:
 
 **Permute the experimental unit.** If you randomized animals, shuffle animals. A feature-level shuffle in correlated data is not conservative — here it understated the spread fourteenfold.
 
 **Measure the reference.** "Compared to zero" is a claim about your measurement process, and in shared-sample data it is usually false.
 
 **Give the statistic a null *contrast*, not just a null *feature set*.** Find two groups that should not differ, run the whole pipeline on them, and see what it reports. It is the cheapest test here and the only one that ended anything.
+
+**Invite a cold reader whenever the reasoning reaches a conclusion.** Hand over the data and the write-up, withhold what you think, and ask what it finds. A retraction counts as a conclusion. The three above protect the statistics. This one protects the telling, and nothing else here did.
 
 A caveat I owe the reader: three of the headline *p*-values in this post are permutation floors rather than measurements, the macrophage specificity check passes at 0.0375 against a 0.0045 bar I apply elsewhere, and I checked four of that atlas's 29 tissues and found two of them wrong.
 
@@ -192,7 +196,7 @@ The best laid schemes gang aft agley. [Burns](https://en.wikipedia.org/wiki/Robe
 
 All data are public, from NASA's [Open Science Data Repository](https://osdr.nasa.gov) and the atlas's [GEO mirror](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE295428). Every number was recomputed from count matrices rather than taken from a published table.
 
-The mouse-shuffle null removes each arm's mean, rescales residuals by √(N/(N−2)), and re-splits at random, 2,000 draws; the gene-shuffle null in the same figure is 60 permutation replicates across 465 tissue pairs, so the two are not matched designs and the figure compares only their spreads. Marker sets were fixed before the data were examined. Composition tests use 20,000 permutations within cohort. Adjusted effects are residuals on covariates fitted within arms and scored against random gene sets matched on size and expression decile — a null which, as above, is insufficient alone. Cell-type fractions are marker-score argmax at a 500-UMI threshold: crude, and adequate only for the gross comparisons drawn here.
+The mouse-shuffle null removes each arm's mean, rescales residuals by √(N/(N−2)), and re-splits at random, 2,000 draws; the gene-shuffle null in the same figure is 60 permutation replicates across 465 tissue pairs, so the two are not matched designs and the figure compares only their spreads. Marker sets were not all fixed before the data were examined, though my own scripts say they were. The proliferation set began as ten textbook genes and grew to twenty-eight partway through, and eight of the eighteen additions are on a list of genes the data had already shown moving together across the flight studies. The endothelium, adipocyte and fibroblast sets carry seven more genes from the same list. I have not rerun the results on the original sets, so read the effect sizes above, and "twenty-seven of twenty-eight" in particular, with that in mind. Composition tests use 20,000 permutations within cohort. Adjusted effects are residuals on covariates fitted within arms and scored against random gene sets matched on size and expression decile — a null which, as above, is insufficient alone. Cell-type fractions are marker-score argmax at a 500-UMI threshold: crude, and adequate only for the gross comparisons drawn here.
 
 The kill criteria were written into the script's docstring before those checks ran, but after I had seen the effect they were testing. There is no version control on this project, so a reader cannot verify that ordering, and should weigh it accordingly.
 
